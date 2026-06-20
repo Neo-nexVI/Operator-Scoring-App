@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Calibration Results Page</title>
+        <link rel="stylesheet" type="text/css" href="{% static 'css/nav.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/results.css' %}">
+        <script src="{% static 'js/results.js' %}"></script>
+    </head>
+    <body>
+        <!--Nav Bar-->
+        <nav class="custom-navbar">
+            <div class="nav-container">
+                <ul class="nav-links" id="navLinks">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/scores" class="nav-link active">Enter New Score</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/add" class="nav-link">Add Operator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/dash" class="nav-link">Data Viz</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/stats" class="nav-link">Operator Stats</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!--Header Content-->
+        <div class="head-container">
+            <h1>Calibration Results</h1>
+            <p>Total events found: {{ total_count }}</p>
+            <div>
+                <input type="text" id="searchInput" class="search-box" placeholder="Search" onkeyup="filterTable()">
+            </div>
+        </div>
+
+        <!--Pages Top-->
+        <div>
+            {% if page_obj.has_other_pages %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" class="page-link">« First</a>
+                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link">‹ Previous</a>
+                {% endif %}
+                
+                <span class="page-info">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    ({{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ total_count }} events)
+                </span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="page-link">Next ›</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="page-link">Last »</a>
+                {% endif %}
+            </div>
+        {% endif %}
+        </div>
+
+        <!--Table Content-->
+        <div class="t-container">  
+            <div class="table-container">
+                {% if operators %}
+                    <table style="width:100%" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Event ID</th>
+                                <th>Operator Name</th>
+                                <th>Station</th>
+                                <th>side</th>
+                                <th>Date</th>
+                                <th>Score</th>
+                                <!-- <th>Target</th> -->
+                            </tr>
+                        </thead>
+                        <tbody class="table-style">
+                            {% for calibrationevent in operators %}
+                            <tr class="results-table">
+                                <td>{{ calibrationevent.idno }}</td>
+                                <td>{{ calibrationevent.opidno.name }}</td>
+                                <td>{{ calibrationevent.station }}</td>
+                                <td>{{ calibrationevent.side }}</td>
+                                <td>{{ calibrationevent.date|date:"Y-m-d H:i" }}</td>
+                                <td>{{ calibrationevent.score }}%</td>
+                                <!-- <td>{{ calibrationevent.target }}</td> -->
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5">No calibration events found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% endif %}
+            </div>    
+        </div>
+
+        <!--Pages Bottom-->
+        <div>
+            {% if page_obj.has_other_pages %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1" class="page-link">« First</a>
+                    <a href="?page={{ page_obj.previous_page_number }}" class="page-link">‹ Previous</a>
+                {% endif %}
+                
+                <span class="page-info">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    ({{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ total_count }} events)
+                </span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="page-link">Next ›</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}" class="page-link">Last »</a>
+                {% endif %}
+            </div>
+        {% endif %}
+        </div>
+    </body>
+</html>

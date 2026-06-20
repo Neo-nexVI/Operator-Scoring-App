@@ -1,1 +1,2 @@
 # Operator-Scoring-App
+Is a simple Django web app for logging and displaying the cores of Operators for a digitisation team. It features the main app used to record and display data and the documentino for how it functions and the development history that lead to the app

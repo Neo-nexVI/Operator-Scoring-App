@@ -1,0 +1,40 @@
+.head-container {
+    text-align: center;
+}
+
+.pagination {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.t-container {
+    height: atuo;
+    min-height: 0;
+}
+
+table{
+    width: 750px;
+    border-collapse: collapse;
+    margin: 40px auto;
+}
+
+th {
+    background: #2196f3;
+    color: white;
+    font-weight:bold;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tr:nth-child(odd){
+    background-color:#eee;
+}
+
+td, th{
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 18px;
+    text-align: center;
+}
+

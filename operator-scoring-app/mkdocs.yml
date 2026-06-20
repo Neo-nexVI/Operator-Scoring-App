@@ -1,0 +1,77 @@
+site_name: Operator Socring App Documentation
+site_url: http://Operator-Scoring-App.com/
+repo_url: https://github.com/Javonn-Alleyne/Operator-Scoring-App
+site_description: A series of documents that highlight the processes and the statistics of the OSA app
+nav:
+  - Home: index.md
+  - Quick Start: quickstart.md
+  - Overview: overview.md
+  - Development Timeline: DataGathering.md
+  - Data Visualistaion: DataVisualisation.md
+
+# config
+theme:
+  name: material
+  # logo: 
+  palette:
+
+    # Palette toggle for automatic mode
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    # palette toggle for light mode
+    - media: "(prefers-color-sheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: switch to dark mode
+      primary: indigo
+      accent: pink
+    # palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: switch to light mode
+      primary: deep-purple
+      accent: light blue
+  font:
+    text: Verdana
+    code: Roboto Mono
+  features:
+    - navigation.header
+    - navigation.top
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.path
+    - navigation.prune
+    - navigation.indexes
+    - navigation.instant.progress
+    - navigation.instant.prefetch
+    - navigation.tracking
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.tooltips
+    - content.tabs.link
+
+  icon:
+    annotation: material/plus-circle
+    previous: fontawesome/solid/angle-left
+    next: fontawesome/solid/angle-right
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc
+  - pymdownx.details

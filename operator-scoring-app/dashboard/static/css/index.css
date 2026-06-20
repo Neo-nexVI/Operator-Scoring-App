@@ -1,0 +1,109 @@
+:root {
+    --height: 200px;
+    --width: 200px;
+    --border-radius: 10px;
+    --text-align: center;
+    --align-items: center;
+    --line-height: 230px;
+    --transition: width 1.5s, height 1.5s;
+    --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    --opacity: 0.8;
+}
+
+body {
+    font-family: Verdana;
+    font-size: 18px;
+    align-items: var(--align-items);
+}
+
+h1 {
+    text-align: center;
+}
+p {
+    text-align: center;
+}
+a {
+    white-space: initial;
+    font-size: clamp(18px, 3vw, 32px);
+    color: #222831;
+    text-decoration: none;
+}
+
+.card-container {
+    padding: 10px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.home-cards {
+    display:flex;
+    justify-content:center;
+    gap: 10px;
+}
+    .box1 {
+        height: var(--height);
+        width: var(--width);
+        background-color: #2196f3;        border-radius: var(--border-radius);
+        text-align: var(--text-align);
+        line-height: var(--line-height);
+        transition: var(--transition);
+    }
+        .box1:hover {
+            height: 250px;
+            width: 250px;
+            box-shadow: var(--box-shadow);
+        }
+
+    .box2 {
+        height: var(--height);
+        width: var(--width);
+        background-color: #fe7743;
+        border-radius: var(--border-radius);
+        text-align: var(--text-align);
+        align-items: var(--align-items);
+        line-height: var(--line-height);
+        transition: var(--transition);
+
+    }
+        .box2:hover {
+            height: 250px;
+            width: 250px;
+            box-shadow: var(--box-shadow);
+        }
+
+    .box3 {
+        height: var(--height);
+        width: var(--width);
+        background-color: #309898;
+        border-radius: var(--border-radius);
+        text-align: var(--text-align);
+        line-height: var(--line-height);
+        transition: var(--transition);
+
+    }
+        .box3:hover {
+            height: 250px;
+            width: 250px;
+            box-shadow: var(--box-shadow);
+        }
+
+.footer-card {
+    display: flex;
+    justify-content: center;
+}
+    .box4 {
+        height: 300px;
+        width: 620px;
+        background-color: #7132cf;
+        border-radius: var(--border-radius);
+        text-align: var(--text-align);
+        transition: var(--transition), margin-top 0.5s;
+        line-height: 340px;
+        margin-top: 10px;
+    }
+        .box4:hover {
+            height: 320px;
+            width: 650px;
+            box-shadow: var(--box-shadow);
+            /* margin-top: -10px; */
+        }

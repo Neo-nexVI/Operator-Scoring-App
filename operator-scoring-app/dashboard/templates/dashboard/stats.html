@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stats Page</title>
+        <link rel="stylesheet" type="text/css" href="{% static 'css/nav.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/stats.css' %}">
+    </head>
+    <body class="dashboard-page">
+        <!--Nav Bar-->
+        <nav class="custom-navbar">
+            <div class="nav-container">
+                <ul class="nav-links" id="navLinks">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/scores" class="nav-link active">Enter New Score</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/add" class="nav-link">Add Operator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/dash" class="nav-link">Data Viz</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Table Content -->
+        <div class="t-container">
+            <div class="'table-container">
+                <table style="width:100%" id="statsTable">
+                    <thead>
+                        <tr>
+                            <th>Operator Name</th>
+                            <th>Totat Scores</th>
+                            <th>Max Score</th>
+                            <th>Min Score</th>
+                            <th>Average Score</th>
+                            <th>Variance</th>
+                            <th>StdDev</th>
+                        </tr>
+                    </thead>
+                    <tbody class="'table-style">
+                        {% for operator in operators %}
+                        <tr class="stats-table">
+                            <td>{{ operator.name }}</td>
+                            <td>{{ operator.count }}</td>
+                            <td>{{ operator.max }}</td>
+                            <td>{{ operator.min }}</td>
+                            <td>{{ operator.avg|floatformat:3 }}</td>
+                            <td>{{ operator.var|floatformat:3 }}</td>
+                            <td>{{ operator.stddev|floatformat:3 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/index.css' %}">
+        <title>Home Page</title>
+    </head>
+    <body>
+        <h1>Welcome to the Digitisation Score Tracking App Hub</h1>
+        <p>Click one of the options below</p>
+        <div class="card-container">
+            <div class="home-cards">
+                <a href="/scores" class="box1">SCORES</a>   
+                <a href="/dash"   class="box2">DATA VIZ</a>
+                <a href="/events" class="box3">API</a>
+            </div>
+            <div class="footer-card">
+                <a href="/docs" class="box4">DOCUMENTATION</a>
+            </div>
+        </div>
+    </body>
+</html>

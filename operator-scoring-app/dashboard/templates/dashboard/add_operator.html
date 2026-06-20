@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Add Operator Page</title>
+        <link rel="stylesheet" type="text/css" href="{% static 'css/nav.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/form.css' %}">
+    </head>
+    <body>
+        <!--Nav Bar-->
+        <nav class="custom-navbar">
+            <div class="nav-container">
+                <ul class="nav-links" id="navLinks">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/scores" class="nav-link">Enter New Score</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/results" class="nav-link">Show All Results</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/dash" class="nav-link">Data Viz</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!--Content-->
+        <div class="'content-wrapper">
+            <div class="form-container">
+                <h1>Add A New Operator</h1>
+
+                <!-- Django Form -->
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Display any non-field errors -->
+                    {% if form.non_field_errors %}
+                        <div class="error">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    
+                    <!-- Operator Selection -->
+                    <label for="{{ form.name.id_for_label }}">Operator Name:
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="error">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </label>
+                    
+                    <!-- Status Selection -->
+                    <label for="{{ form.station.id_for_label }}">Rank:
+                        {{ form.status }}
+                        {% if form.status.errors %}
+                            <div class="error">{{ form.status.errors }}</div>
+                        {% endif %}
+                    </label>
+
+                    <button type="submit">Submit New Operator</button>
+                </form>
+
+                <!-- Success/Error Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </body>
+</html>

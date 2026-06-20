@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Entry Form Page</title>
+        <link rel="stylesheet" type="text/css" href="{% static 'css/nav.css' %}">
+        <link rel="stylesheet" type="text/css" href="{% static 'css/form.css' %}">
+    </head>
+    <body class="form-page">
+        <!--Nav Bar-->
+        <nav class="custom-navbar">
+            <div class="nav-container">
+                <ul class="nav-links" id="navLinks">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/results" class="nav-link">Show All Results</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/add" class="nav-link">Add Operator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/dash" class="nav-link">Data Viz</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!--Content-->
+        <div class="content-wrapper">
+            <div class="form-container">
+                <h1>Calibration Event Entry Form</h1>
+
+                <!-- Django Form -->
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Display any non-field errors -->
+                    {% if form.non_field_errors %}
+                        <div class="error">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    
+                    <!--Enter Operator-->
+                    <label for="{{ form.opidno.id_for_label }}">Enter Operator Name:
+                        {{ form.opidno }}
+                        {% if form.opidno.errors %}
+                            <div class="error">{{ form.opidno.errors }}</div>
+                        {% endif %}
+                    </label>
+
+                    <!--Enter Station-->
+                    <label for="{{ form.station.id_for_label }}">Station:
+                        {{ form.station }}
+                        {% if form.station.errors %}
+                        <div class="error">{{ form.station.errors }}</div>
+                        {% endif %}
+                    </label>
+                    
+                    <!--Enter Side-->
+                    <label for="{{ form.side.id_for_label }}">Side:
+                        {{ form.side }}
+                        {% if form.side.errors %}
+                        <div class="error">{{ form.side.errors }}</div>
+                        {% endif %}
+                    </label>
+
+                    <!--Enter Date/Time -->
+                    <label for="{{ form.date.id_for_label }}">Date & Time:
+                        {{ form.date }}
+                        {% if form.date.errors %}
+                            <div class="error">{{ form.date.errors }}</div>
+                        {% endif %}
+                    </label>
+                    
+                    <!--Enter Score-->
+                    <label for="{{ form.score.id_for_label }}">Score (0-100):
+                        {{ form.score }}
+                        {% if form.score.errors %}
+                            <div class="error">{{ form.score.errors }}</div>
+                        {% endif %}
+                    </label>
+
+                    <!--Enter Target-->
+                    <!-- <label for="{{ form.target.id_for_label }}">Target:
+                        {{ form.target }}
+                        {% if form.target.errors %}
+                            <div class="error">{{ form.target.errors }}</div>
+                        {% endif %}
+                    </label> -->
+                    
+                    <button type="submit">Submit Calibration</button>
+                </form>
+
+                <datalist id="operators">
+                    {% for operator in operators %}
+                        <option value="{{ operator.name }}">
+                        {% endfor %}
+                </datalist>
+
+                <!-- Success/Error Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+            </div>
+        </div>
+    </body>
+</html>
